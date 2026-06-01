@@ -12,9 +12,9 @@
 
 #personagem{
   position:absolute;
-  bottom: 40px;
+  bottom: 60px;
   height: 120px;
-  animation: caminhar 8s linear infinite;
+  animation: caminhar 15s linear infinite;
   z-index: 2;
   mix-blend-mode: multiply;
 }
