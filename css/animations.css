@@ -1,25 +1,2 @@
-.tag {
-  border: 1px solid #aaa;
-  border-radius: 8px;
-  padding: 0.3rem 0.8rem;
-  display: inline-block;
-  transition: transform 0.2s;
-}
-
-.tag:hover {
-  transform: translateY(-4px);
-}
-
-#personagem{
-  position:absolute;
-  bottom: 60px;
-  height: 120px;
-  animation: caminhar 15s linear infinite;
-  z-index: 2;
-  mix-blend-mode: multiply;
-}
-
-@keyframes caminhar {
-  from {left: -200px;}
-  to {left: 100%;}
-}
+@keyframes led { 0%,100% { opacity: 1; } 50% { opacity: .65; } }
+#monitor::after { animation: led 3s ease-in-out infinite; }
