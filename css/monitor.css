@@ -1,19 +1,138 @@
-#contato-links {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    margin-top: 1rem;
-  }
-  
-  .contato-item {
-    display: flex;
-    align-items: center;
-    gap: 0.8rem;
-    text-decoration: none;
-    color: black;
-    font-size: 1.2rem;
-  }
-  
-  .contato-item:hover {
-    opacity: 0.7;
-  }
+/* Estrutura física */
+#computador {
+  --largura-monitor: 78vw;
+  --altura-disponivel: 82dvh;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  position: fixed;
+  bottom: 8dvh;
+  left: 50%;
+
+  transform: translateX(-50%);
+
+  width: min(var(--largura-monitor),
+      calc((var(--altura-disponivel) - var(--altura-suporte)) * 1.6));
+}
+
+#monitor {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: var(--cor-monitor);
+  padding: var(--borda-monitor);
+  padding-bottom: var(--borda-inferior-monitor);
+  border: 2px solid var(--cor-monitor-borda);
+  border-radius: 20px;
+  box-shadow: inset 3px 3px 6px #ffffff99, inset -4px -4px 8px #0003, 0 15px 40px #0005;
+  z-index: 2;
+}
+
+#monitor::before {
+  content: 'LAVI SYSTEMS';
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 14px;
+  letter-spacing: 3px;
+  color: #62566D;
+}
+
+#monitor::after {
+  content: '';
+  position: absolute;
+  bottom: 14px;
+  right: 24px;
+  width: 8px;
+  height: 8px;
+  background: var(--cor-led);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--cor-led);
+}
+
+/* Tela interna */
+#tela {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--cor-tela-inicio), var(--cor-tela-meio) 60%, var(--cor-tela-fim));
+  border: 4px solid var(--cor-secundaria);
+  border-radius: 8px;
+  box-shadow: inset 0 0 15px #0005;
+}
+
+#conteudo-tela {
+  position: relative;
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  min-width: 0;
+  padding: var(--espacamento);
+  gap: var(--espacamento);
+  overflow: hidden;
+}
+
+/* Suporte */
+#suporte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.suporte-pescoco {
+  width: 18%;
+  height: var(--altura-pescoco);
+  flex-shrink: 0;
+  background: linear-gradient(90deg, #91839E, #C7B9D2, #A99AB8);
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
+}
+
+.suporte-base {
+  width: 34%;
+  height: var(--altura-base);
+  flex-shrink: 0;
+  background: linear-gradient(#E9DFF0, #A99AB8);
+  border-radius: 8px;
+  box-shadow: inset 0 2px 3px #ffffff80, 0 10px 20px #0003;
+}
+
+/* Modo expandido */
+#computador.expandido {
+  inset: 0;
+  transform: none;
+  width: 100%;
+  height: 100dvh;
+  z-index: 10;
+}
+
+#computador.expandido #monitor {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+#computador.expandido #monitor::before,
+#computador.expandido #monitor::after,
+#computador.expandido #suporte {
+  display: none;
+}
+
+#computador.expandido #tela {
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}

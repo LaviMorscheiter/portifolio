@@ -1,0 +1,56 @@
+
+/* ==============================
+   BARRA DE TAREFAS
+================================ */
+
+#barra-tarefas {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    flex-shrink: 0;
+    gap: clamp(4px, 0.5vw, 12px);
+    padding: clamp(4px, 0.5vw, 12px);
+    background-color: var(--cor-barra-tarefas);
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+  }
+  
+  
+  /* ==============================
+     ÍCONES
+  ================================ */
+  
+  .icone-apenas {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    filter: brightness(0) invert(1);
+    color: white;
+    cursor: pointer;
+    padding: 0.2rem;
+    transition: transform 0.2s ease;
+  }
+  
+  .icone-apenas img,
+  .icone-apenas svg {
+    width: var(--tamanho-icone);
+    height: var(--tamanho-icone);
+  
+    object-fit: contain;
+  }
+  
+  .icone-apenas:hover {
+    transform: scale(1.1);
+  }
+  
+  
+  /* ==============================
+     BOTÃO DE EXPANSÃO
+  ================================ */
+  
+  #btn-expandir {
+    margin-left: auto;
+  }
+  

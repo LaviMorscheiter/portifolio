@@ -1,0 +1,43 @@
+/* Variáveis e estilos globais */
+:root {
+  --fonte-principal: 'VT323', monospace;
+  --cor-primaria: #C7B9D2;
+  --cor-secundaria: #302640;
+  --cor-superficie: #F5F5F5;
+  --cor-texto: #000;
+  --cor-monitor: #C7B9D2;
+  --cor-monitor-borda: #91839E;
+  --cor-led: #79C99A;
+  --cor-tela-inicio: #1B1935;
+  --cor-tela-meio: #5D4676;
+  --cor-tela-fim: #936D9E;
+  --cor-barra-tarefas: #49365F;
+  --espacamento: clamp(8px, 1vw, 20px);
+  --tamanho-icone: clamp(20px, 1.6vw, 32px);
+  --borda-monitor: clamp(10px, 1.2vw, 24px);
+  --borda-inferior-monitor: clamp(24px, 2vw, 40px);
+  --altura-pescoco: clamp(25px, 5dvh, 65px);
+  --altura-base: clamp(10px, 2dvh, 24px);
+  --altura-suporte: calc(
+    var(--altura-pescoco) + var(--altura-base)
+);
+
+}
+*, *::before, *::after { 
+  box-sizing: border-box; 
+}
+html { 
+  width: 100%; 
+  height: 100%; 
+}
+body {
+  margin: 0; 
+  min-height: 100dvh; 
+  font-family: var(--fonte-principal);
+  color: var(--cor-texto); 
+  overflow: hidden;
+  background: #301541 url('../assets/images/background.png') center bottom / cover no-repeat;
+}
+button, input, textarea, select { 
+  font-family: inherit; 
+}
