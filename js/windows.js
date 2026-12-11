@@ -1,11 +1,10 @@
 
 import { areaTrabalho } from './config.js';
-
+import { calcularIdade } from './utils.js';
 import {
     centralizarJanela,
     limitarJanela
 } from './position.js';
-
 import { tornarArrastavel } from './drag.js';
 
 let zAtual = 10;
@@ -85,6 +84,14 @@ export async function abrirJanela(id, titulo) {
         }
 
         conteudo.innerHTML = await resposta.text();
+
+        if (id === 'sobre') {
+            const idade = conteudo.querySelector('#idade');
+
+            if (idade) {
+                idade.textContent = calcularIdade(2004, 9, 20);
+            }
+        }
 
     } catch (erro) {
         conteudo.textContent =
